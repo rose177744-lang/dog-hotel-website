@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوفينغ هومز | فندق الكلاب</title>
+  <meta name="description" content="موقع احترافي لفندق لوفينغ هومز للكلاب مع صور وفيديو وخدمات وحزم ونموذج تواصل متجاوب." />
+  <style>
+    :root {
+      --green-1: #0f5132;
+      --green-2: #198754;
+      --green-3: #d1e7dd;
+      --gold: #e9b949;
+      --bg: #f6f8f7;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --line: #e5e7eb;
+      --shadow: 0 10px 30px rgba(0,0,0,0.10);
+      --radius: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    img, iframe {
+      max-width: 100%;
+      display: block;
+      border: 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    .topbar {
+      background: var(--green-1);
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    header {
+      background: rgba(255,255,255,0.95);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--green-1);
+    }
+
+    .logo-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--green-2), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: bold;
+      color: #374151;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-2);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-main {
+      background: var(--green-2);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-main:hover {
+      background: var(--green-1);
+    }
+
+    .btn-light {
+      background: white;
+      color: var(--green-1);
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      background: linear-gradient(rgba(15,81,50,0.55), rgba(15,81,50,0.55)),
+      url('https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      padding: 60px 0;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 64px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 26px;
+      color: #f3f4f6;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 32px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(6px);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .stat h3 {
+      font-size: 26px;
+      margin-bottom: 5px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      color: var(--green-1);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .about-box,
+    .video-box,
+    .contact-box,
+    .help-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      border: 1px solid var(--line);
+    }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .about-image img {
+      border-radius: 20px;
+      height: 100%;
+      object-fit: cover;
+      min-height: 360px;
+    }
+
+    .list {
+      list-style: none;
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .list li {
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      border-radius: 14px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      border: 1px solid var(--line);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--green-3), #fff3cd);
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      color: var(--green-1);
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .package {
+      background: white;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .package.featured {
+      border: 2px solid var(--green-2);
+      transform: scale(1.03);
+    }
+
+    .badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--gold);
+      color: #111827;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .package h3 {
+      color: var(--green-1);
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+
+    .package p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .video-frame {
+      overflow: hidden;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    details {
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+      color: var(--green-1);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      background: white;
+    }
+
+    textarea { min-height: 140px; resize: vertical; }
+
+    footer {
+      background: var(--green-1);
+      color: white;
+      padding: 26px 0;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .footer-text {
+      opacity: 0.95;
+    }
+
+    @media (max-width: 992px) {
+      .cards,
+      .packages,
+      .gallery,
+      .about-grid,
+      .contact-grid,
+      .help-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cards,
+      .packages,
+      .gallery,
+      .about-grid,
+      .contact-grid,
+      .help-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        justify-content: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">اهلا بكم في فندق لوفينغ هومز للكلاب - رعاية آمنة ومريحة على مدار اليوم</div>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-badge">🐾</div>
+        <span>لوفينغ هومز</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#about">عن الشركة</a>
+        <a href="#services">الخدمات</a>
+        <a href="#packages">الحزم</a>
+        <a href="#gallery">الصور</a>
+        <a href="#video">الفيديو</a>
+        <a href="#help">المساعدة</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+
+      <a href="#contact" class="btn btn-main">احجز الآن</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-tag">فندق عصري للكلاب مع رعاية عالية الجودة</div>
+        <h1>مكان آمن ومريح لكلبك عندما تكون مشغولا او مسافرا</h1>
+        <p>
+          نوفر اقامة مريحة، مناطق لعب داخلية وخارجية، حلاقة وتنظيف، تمشية يومية، وتحديثات مستمرة حتى تبقى مطمئنا على حيوانك الاليف.
+        </p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-main">استكشف الخدمات</a>
+          <a href="#video" class="btn btn-light">شاهد الفيديو</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <h3>24/7</h3>
+            <p>رعاية ومتابعة مستمرة</p>
+          </div>
+          <div class="stat">
+            <h3>3</h3>
+            <p>حزم رئيسية تناسب الجميع</p>
+          </div>
+          <div class="stat">
+            <h3>100%</h3>
+            <p>بيئة آمنة ومريحة</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>عن الشركة</h2>
+        <p>لوفينغ هومز هو فندق متخصص في رعاية الكلاب ويوفر بيئة آمنة ومريحة مع خدمات احترافية تلبي احتياجات اصحاب الحيوانات الاليفة.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-box">
+          <h3 style="color:#0f5132; margin-bottom:14px; font-size:28px;">لماذا تختار لوفينغ هومز؟</h3>
+          <p style="color:#6b7280;">
+            يقدم الفندق غرفا مزودة بالتدفئة والتبريد وتلفاز، ومناطق لعب داخلية، ومراع خارجية آمنة، وخدمة توصيل من وإلى المكان، إلى جانب خدمات بيطرية عند الحاجة.
+          </p>
+          <ul class="list">
+            <li>غرف مريحة وآمنة للكلاب</li>
+            <li>صالة حلاقة وتنظيف احترافية</li>
+            <li>مساحات لعب خارجية وداخلية</li>
+            <li>تمشية يومية ومتابعة مستمرة</li>
+            <li>امكانية ترتيب حزم مخصصة للإقامات الطويلة</li>
+          </ul>
+        </div>
+
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1200&q=80" alt="كلب في مساحة مريحة داخل الفندق">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>الخدمات المقدمة</h2>
+        <p>تم تصميم الخدمات لتوفير الراحة والامان والترفيه للحيوانات الاليفة مع سهولة الوصول للمعلومات من قبل العملاء.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">🏠</div>
+          <h3>إقامة الكلاب</h3>
+          <p>غرف مريحة مزودة بالتدفئة والتبريد وتلفاز لتوفير اقامة هادئة ومناسبة.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✂️</div>
+          <h3>الحلاقة والتنظيف</h3>
+          <p>جلسات حلاقة وتنظيف للحفاظ على نظافة الكلب وصحته ومظهره الجميل.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🚶</div>
+          <h3>التمشية اليومية</h3>
+          <p>جلسات تمشية يومية وانشطة مناسبة للحفاظ على نشاط الكلب وصحته.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🌿</div>
+          <h3>مناطق لعب خارجية</h3>
+          <p>مراع خارجية آمنة ومساحات خاصة للعب والحركة بحرية.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎾</div>
+          <h3>منطقة لعب داخلية</h3>
+          <p>مساحة لعب داخلية مناسبة للكلاب عند الحاجة إلى الترفيه داخل الفندق.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🩺</div>
+          <h3>متابعة ورعاية</h3>
+          <p>مراقبة الحيوانات الاليفة وتوفير الاهتمام اللازم مع امكانية الوصول للرعاية البيطرية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="container">
+      <div class="section-title">
+        <h2>الحزم المقدمة</h2>
+        <p>ثلاث حزم رئيسية تم ترتيبها بطريقة واضحة حتى يستطيع العميل اختيار الخيار المناسب لكلبه بسهولة.</p>
+      </div>
+
+      <div class="packages">
+        <div class="package featured">
+          <div class="badge">الأكثر طلبا</div>
+          <h3>الحزمة المميزة</h3>
+          <p>خيار مثالي للكلاب النشيطة والتي تحتاج إلى رعاية كاملة وتجربة مميزة.</p>
+          <ul class="list">
+            <li>أربع مرات مشي أو أنشطة يوميا</li>
+            <li>مساحة عشب خاصة</li>
+            <li>تحديثات وصور يومية</li>
+            <li>مكافآت حسب الاتفاق مع صاحب الحيوان</li>
+          </ul>
+        </div>
+
+        <div class="package">
+          <h3>الحزمة الكلاسيكية</h3>
+          <p>حزمة متوازنة تجمع بين الراحة والنشاط والترفيه اليومي.</p>
+          <ul class="list">
+            <li>ثلاث مرات مشي أو أنشطة يوميا</li>
+            <li>حظيرة لعب داخلية</li>
+            <li>منطقة استرخاء</li>
+            <li>جلسة حالقة وتنظيف</li>
+          </ul>
+        </div>
+
+        <div class="package">
+          <h3>حزمة اليوم الواحد</h3>
+          <p>خيار مناسب للزيارة اليومية والرعاية القصيرة خلال اليوم.</p>
+          <ul class="list">
+            <li>مرتان مشي يوميا</li>
+            <li>منطقة لعب خارجية</li>
+            <li>مسار رشاقة</li>
+            <li>حفرة رمل للعب</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2>معرض الصور</h2>
+        <p>صور احترافية تساعد العميل على فهم طبيعة المكان والخدمات والمرافق قبل اتخاذ قرار الحجز.</p>
+      </div>
+
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80" alt="كلب سعيد داخل الفندق">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="كلب في جلسة لعب">
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=80" alt="كلب في الهواء الطلق">
+        <img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=900&q=80" alt="كلب داخل مساحة مريحة">
+      </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="container">
+      <div class="section-title">
+        <h2>فيديو تعريفي</h2>
+        <p>فيديو يعرض اجواء الفندق ورعاية الكلاب بطريقة تعطي انطباعا احترافيا وجذابا للزوار.</p>
+      </div>
+
+      <div class="video-box">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/ZrEoarsvYRk" title="فيديو عن الكلاب" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="container">
+      <div class="section-title">
+        <h2>المساعدة والنصيحة</h2>
+        <p>قسم يساعد العملاء على اختيار الحزمة المناسبة ويقدم اجابات واضحة حول الاسئلة الشائعة.</p>
+      </div>
+
+      <div class="help-grid">
+        <div class="help-box">
+          <h3 style="color:#0f5132; margin-bottom:16px; font-size:28px;">كيف نساعدك؟</h3>
+          <p style="color:#6b7280; margin-bottom:16px;">
+            إذا كنت غير متأكد من الحزمة المناسبة لكلبك، يمكننا مساعدتك في اختيار الخيار الأنسب حسب الحجم ومستوى النشاط والاحتياجات الخاصة.
+          </p>
+          <ul class="list">
+            <li>إرشاد لاختيار الحزمة المناسبة</li>
+            <li>إمكانية حجز حزم مخصصة للإقامات الطويلة</li>
+            <li>تقديم مشورة عامة حول العناية بالكلاب أثناء الإقامة</li>
+          </ul>
+        </div>
+
+        <div>
+          <details open>
+            <summary>هل يمكن طلب حزمة مخصصة؟</summary>
+            <p style="margin-top:10px; color:#6b7280;">نعم، يمكن التواصل معنا لترتيب حزم مخصصة للإقامات الطويلة أو للكلاب ذات المتطلبات الإضافية.</p>
+          </details>
+          <details>
+            <summary>هل توجد تحديثات يومية؟</summary>
+            <p style="margin-top:10px; color:#6b7280;">نعم، في الحزمة المميزة يمكن إرسال تحديثات وصور يومية لصاحب الحيوان الأليف.</p>
+          </details>
+          <details>
+            <summary>هل توجد مناطق لعب آمنة؟</summary>
+            <p style="margin-top:10px; color:#6b7280;">نعم، توجد مناطق لعب داخلية ومراع خارجية آمنة ومناسبة للكلاب.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>تواصل معنا</h2>
+        <p>نموذج بسيط وواضح يساعد العملاء على طلب المزيد من المعلومات بسهولة.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h3 style="color:#0f5132; margin-bottom:16px; font-size:28px;">معلومات التواصل</h3>
+          <ul class="list">
+            <li>الهاتف: 0780000000</li>
+            <li>البريد الإلكتروني: info@lovinghomes.com</li>
+            <li>العنوان: هونغ كونغ</li>
+            <li>ساعات العمل: يوميا من 9 صباحا حتى 8 مساء</li>
+          </ul>
+        </div>
+
+        <div class="contact-box">
+          <form>
+            <input type="text" placeholder="الاسم الكامل" required>
+            <input type="email" placeholder="البريد الإلكتروني" required>
+            <input type="text" placeholder="رقم الهاتف">
+            <textarea placeholder="اكتب رسالتك هنا" required></textarea>
+            <button type="submit" class="btn btn-main" style="border:none; width:fit-content;">إرسال الرسالة</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-text">
+      © 2025 فندق لوفينغ هومز للكلاب - جميع الحقوق محفوظة
+    </div>
+  </footer>
+
+</body>
+</html>
